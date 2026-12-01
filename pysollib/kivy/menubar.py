@@ -54,6 +54,7 @@ from pysollib.kivy.tkconst import TOOLBAR_BUTTONS
 from pysollib.kivy.tkutil import after_idle
 from pysollib.kivy.tkutil import bind
 from pysollib.kivy.toast import Toast
+from pysollib.languages import list_languages
 from pysollib.mfxutil import Struct
 from pysollib.mygettext import _
 from pysollib.pysoltk import MfxMessageDialog
@@ -355,9 +356,30 @@ class FileMenuDialog(LMenuDialog):
 
             self.make_favid_list(tv, rg)
 
-        tv.add_node(LTreeNode(
+        rg = tv.add_node(LTreeNode(
             text=_('Random game'),
             command=self.make_command(self.menubar.mSelectRandomGame)))
+        if rg:
+            tv.add_node(LTreeNode(
+                text=_('All games'),
+                command=self.make_command(self.menubar.mSelectRandomGame)), rg)
+            tv.add_node(LTreeNode(
+                text=_('Games played'),
+                command=self.make_command(
+                    lambda: self.menubar.mSelectRandomGame('played'))), rg)
+            tv.add_node(LTreeNode(
+                text=_('Games played and won'),
+                command=self.make_command(
+                    lambda: self.menubar.mSelectRandomGame('won'))), rg)
+            tv.add_node(LTreeNode(
+                text=_('Games played and not won'),
+                command=self.make_command(
+                    lambda: self.menubar.mSelectRandomGame('not won'))), rg)
+            tv.add_node(LTreeNode(
+                text=_('Games not played'),
+                command=self.make_command(
+                    lambda: self.menubar.mSelectRandomGame('not played'))), rg)
+
         tv.add_node(LTreeNode(
             text=_('Load'), command=self.make_command(self.menubar.mOpen)))
         tv.add_node(LTreeNode(
@@ -709,38 +731,14 @@ class LOptionsMenuGenerator(LTreeGenerator):
             LTreeNode(text=_('Language')))
         if rg:
             self.addRadioNode(tv, rg,
-                              _('Default'),
+                              _("Default (System)"),
                               self.menubar.tkopt.language, '',
                               self.menubar.mOptLanguage)
-            self.addRadioNode(tv, rg,
-                              _('English'),
-                              self.menubar.tkopt.language, 'en',
-                              self.menubar.mOptLanguage)
-            self.addRadioNode(tv, rg,
-                              _('German'),
-                              self.menubar.tkopt.language, 'de',
-                              self.menubar.mOptLanguage)
-            self.addRadioNode(tv, rg,
-                              _('Italian'),
-                              self.menubar.tkopt.language, 'it',
-                              self.menubar.mOptLanguage)
-            self.addRadioNode(tv, rg,
-                              _('Polish'),
-                              self.menubar.tkopt.language, 'pl',
-                              self.menubar.mOptLanguage)
-            # 2026-11-01：po/ 裡有 pt_BR 與 pt 的翻譯，選擇器卻沒列——補上。
-            self.addRadioNode(tv, rg,
-                              _('Portuguese (Brazil)'),
-                              self.menubar.tkopt.language, 'pt_BR',
-                              self.menubar.mOptLanguage)
-            self.addRadioNode(tv, rg,
-                              _('Portuguese'),
-                              self.menubar.tkopt.language, 'pt',
-                              self.menubar.mOptLanguage)
-            self.addRadioNode(tv, rg,
-                              _('Russian'),
-                              self.menubar.tkopt.language, 'ru',
-                              self.menubar.mOptLanguage)
+            for code, display_name in list_languages():
+                self.addRadioNode(tv, rg,
+                                  display_name,
+                                  self.menubar.tkopt.language, code,
+                                  self.menubar.mOptLanguage)
 
         yield
         # -------------------------------------------
