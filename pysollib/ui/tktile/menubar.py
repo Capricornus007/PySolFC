@@ -322,7 +322,6 @@ class PysolMenubarTkCommon:
             match_three_cascade=tkinter.BooleanVar(),
             accordion_deal_all=tkinter.BooleanVar(),
             pegged_auto_remove=tkinter.BooleanVar(),
-            language=tkinter.StringVar(),
             sound=tkinter.BooleanVar(),
             auto_scale=tkinter.BooleanVar(),
             preview_scale=tkinter.BooleanVar(),
