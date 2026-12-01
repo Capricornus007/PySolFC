@@ -1708,18 +1708,6 @@ Unsupported game for import.
                 self.game.doPause()
         self.tkopt.sound.set(self.app.opt.sound)
 
-    def mOptLanguage(self, *args):
-        if self._cancelDrag():
-            return
-        self.app.opt.language = self.tkopt.language.get()
-        # 立即落盤：語言要重啟才生效，若只等退出時保存，中途崩潰會丟選擇。
-        self.app.opt.save(self.app.fn.opt_cfg)
-        from tkinter.messagebox import showinfo
-        showinfo(
-            parent=self.menubar, title=_('Note'),
-            message=_('These settings will take effect'
-                      ' the next time you restart the application.'))
-
     def mOptAutoFaceUp(self, *args):
         if self._cancelDrag():
             return
@@ -1999,7 +1987,8 @@ Unsupported game for import.
         language = self.tkopt.language.get()
         if language == self.app.opt.language:
             return
-        self.app.opt.language = language
+        # 立即落盤：語言要重啟才生效，若只等退出時保存，中途崩潰會丟選擇。
+        self.app.opt.save(self.app.fn.opt_cfg)
         self._calc_MfxMessageDialog()(
             self.app.top, title=_("Note"),
             text=_("""\
