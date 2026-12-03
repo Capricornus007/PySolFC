@@ -75,9 +75,9 @@ kw = {
         'Programming Language :: Python :: 3',
     ],
     'install_requires': [
-        'attrs>=18.2.0',
-        'configobj',
-        'pysol_cards',
+        'attrs>=21.2.0,<27',
+        'configobj>=5.0.8,<6',
+        'pysol_cards>=0.12.0,<1',
     ],
     'long_description': long_description,
     'license': 'GPL',
